@@ -1,0 +1,8 @@
+.venv/
+data/
+models/
+reports/overlays_all/
+glaucoma-cdr-code.zip
+__pycache__/
+*.pyc
+.pytest_cache/
