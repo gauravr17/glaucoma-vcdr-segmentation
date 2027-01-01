@@ -1,0 +1,205 @@
+{
+  "mode": "model",
+  "segmentation": {
+    "papila_val": {
+      "dice_disc": 0.9682901888400591,
+      "dice_cup": 0.7701278374372611,
+      "vcdr_mae": 0.048806521386442814,
+      "expert1_vs_expert2_vcdr_mae": 0.03490736449318044,
+      "vcdr_mae_vs_expert2": 0.04087204434574458,
+      "n": 72
+    },
+    "papila_test": {
+      "dice_disc": 0.9622382893486375,
+      "dice_cup": 0.7623507701560438,
+      "vcdr_mae": 0.05686442185581394,
+      "expert1_vs_expert2_vcdr_mae": 0.03962289882810602,
+      "vcdr_mae_vs_expert2": 0.0647730483180863,
+      "n": 72
+    },
+    "external_all": {
+      "dice_disc": 0.9250043600129764,
+      "dice_cup": 0.7637195100380437,
+      "vcdr_mae": 0.06853332833974932,
+      "n": 485
+    },
+    "external_HUC": {
+      "dice_disc": 0.9270232948333736,
+      "dice_cup": 0.746516407942842,
+      "vcdr_mae": 0.07147637193004779,
+      "n": 311
+    },
+    "external_HUMS+HCSC": {
+      "dice_disc": 0.9213958040983586,
+      "dice_cup": 0.7944675833231457,
+      "vcdr_mae": 0.06327306077318137,
+      "n": 174
+    }
+  },
+  "threshold_from_val": 0.4842919290281042,
+  "baseline_vcdr": {
+    "papila_val": {
+      "n": 62,
+      "n_glaucoma": 14,
+      "auc": 0.7544642857142857,
+      "auc_ci95": [
+        0.549,
+        0.93
+      ],
+      "sens_at_t": 0.5714285714285714,
+      "spec_at_t": 1.0,
+      "sens_at_ref": 0.14285714285714285,
+      "spec_at_ref": 1.0
+    },
+    "papila_test": {
+      "n": 62,
+      "n_glaucoma": 12,
+      "auc": 0.6916666666666667,
+      "auc_ci95": [
+        0.465,
+        0.903
+      ],
+      "sens_at_t": 0.4166666666666667,
+      "spec_at_t": 1.0,
+      "sens_at_ref": 0.0,
+      "spec_at_ref": 1.0
+    },
+    "external_all": {
+      "n": 485,
+      "n_glaucoma": 172,
+      "auc": 0.9388699011813656,
+      "auc_ci95": [
+        0.915,
+        0.958
+      ],
+      "sens_at_t": 0.9069767441860465,
+      "spec_at_t": 0.8242811501597445,
+      "sens_at_ref": 0.37209302325581395,
+      "spec_at_ref": 0.987220447284345
+    },
+    "external_HUC": {
+      "n": 311,
+      "n_glaucoma": 116,
+      "auc": 0.9653846153846154,
+      "auc_ci95": [
+        0.94,
+        0.985
+      ],
+      "sens_at_t": 0.9482758620689655,
+      "spec_at_t": 0.8769230769230769,
+      "sens_at_ref": 0.3620689655172414,
+      "spec_at_ref": 1.0
+    },
+    "external_HUMS+HCSC": {
+      "n": 174,
+      "n_glaucoma": 56,
+      "auc": 0.8895278450363197,
+      "auc_ci95": [
+        0.838,
+        0.936
+      ],
+      "sens_at_t": 0.8214285714285714,
+      "spec_at_t": 0.7372881355932204,
+      "sens_at_ref": 0.39285714285714285,
+      "spec_at_ref": 0.9661016949152542
+    }
+  },
+  "oracle_vcdr_gt": {
+    "papila_val": {
+      "auc": 0.7931547619047619
+    },
+    "papila_test": {
+      "auc": 0.6883333333333334
+    },
+    "external_all": {
+      "auc": 0.9637603090868564
+    },
+    "external_HUC": {
+      "auc": 0.9799292661361627
+    },
+    "external_HUMS+HCSC": {
+      "auc": 0.9266041162227603
+    }
+  },
+  "classifier": {
+    "features": [
+      "vcdr",
+      "hcdr",
+      "acdr",
+      "rim_sup",
+      "rim_inf",
+      "rim_horiz",
+      "rim_min"
+    ],
+    "val_auc": 0.7961309523809523,
+    "val_auc_baseline": 0.7544642857142857,
+    "adopted": true,
+    "threshold_from_val": 0.29620809710022844,
+    "weights": {
+      "vcdr": 0.55,
+      "hcdr": -0.345,
+      "acdr": 0.304,
+      "rim_sup": -0.179,
+      "rim_inf": -0.827,
+      "rim_horiz": 0.262,
+      "rim_min": -0.392
+    },
+    "results": {
+      "papila_val": {
+        "n": 62,
+        "n_glaucoma": 14,
+        "auc": 0.7961309523809523,
+        "auc_ci95": [
+          0.595,
+          0.962
+        ],
+        "sens_at_t": 0.7142857142857143,
+        "spec_at_t": 0.9791666666666666
+      },
+      "papila_test": {
+        "n": 62,
+        "n_glaucoma": 12,
+        "auc": 0.715,
+        "auc_ci95": [
+          0.505,
+          0.91
+        ],
+        "sens_at_t": 0.5833333333333334,
+        "spec_at_t": 0.94
+      },
+      "external_all": {
+        "n": 485,
+        "n_glaucoma": 172,
+        "auc": 0.9429749609926443,
+        "auc_ci95": [
+          0.919,
+          0.962
+        ],
+        "sens_at_t": 0.9476744186046512,
+        "spec_at_t": 0.7507987220447284
+      },
+      "external_HUC": {
+        "n": 311,
+        "n_glaucoma": 116,
+        "auc": 0.9610963748894783,
+        "auc_ci95": [
+          0.936,
+          0.981
+        ],
+        "sens_at_t": 0.9568965517241379,
+        "spec_at_t": 0.7948717948717948
+      },
+      "external_HUMS+HCSC": {
+        "n": 174,
+        "n_glaucoma": 56,
+        "auc": 0.9132869249394673,
+        "auc_ci95": [
+          0.865,
+          0.957
+        ],
+        "sens_at_t": 0.9285714285714286,
+        "spec_at_t": 0.6779661016949152
+      }
+    }
+  }
+}

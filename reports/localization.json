@@ -1,0 +1,8 @@
+{
+  "disc_in_crop": {
+    "mean": 1.0,
+    "min": 1.0
+  },
+  "fallback_count": 0,
+  "fully_contained_frac_test": 1.0
+}
