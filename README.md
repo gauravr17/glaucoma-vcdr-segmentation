@@ -43,6 +43,17 @@ Trained on PAPILA (patient-level split) and evaluated on held-out PAPILA test an
   - **vCDR baseline:** PAPILA test **0.692** (oracle expert vCDR: 0.688), RIM-ONE DL external **0.939** (HUC **0.965**, HUMS+HCSC **0.890**; sens 0.91 / spec 0.82 at `t`).
   - **Shape-feature classifier** (`vcdr`, `hcdr`, `acdr`, ISNT rim ratios): beat baseline on validation (**0.796** vs **0.754**) → **adopted**; PAPILA test **0.715** (sens 0.58 / spec 0.94), RIM-ONE DL external **0.943** (HUMS+HCSC **0.913**).
 
+### Evaluation Plots
+
+![ROC curves, vCDR scatter, and diagnosis boxplots](reports/plots_model.png)
+
+### Segmentation Overlays
+*Green = predicted disc, Blue = predicted cup, White = ophthalmologist ground truth.*
+
+| PAPILA Test (Best — Cup Dice 0.95) | PAPILA Test (Median — Cup Dice 0.81) | External RIM-ONE DL (Median — Cup Dice 0.81) |
+|---|---|---|
+| ![PAPILA best](reports/overlays/test_best_RET241OD_cupdice0.95_vcdr0.37_gt0.37.png) | ![PAPILA median](reports/overlays/test_median_RET266OS_cupdice0.81_vcdr0.27_gt0.29.png) | ![RIM-ONE median](reports/overlays/external_median_rimone_r2_Im200_cupdice0.81_vcdr0.27_gt0.29.png) |
+
 ## Expert-Mask Baseline (Oracle)
 
 Before training any model, `python -m src.analyze --gt-only` measures the inter-expert vCDR disagreement floor and the oracle AUC achievable from expert contours alone:
