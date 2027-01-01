@@ -1,0 +1,12 @@
+numpy
+pandas
+openpyxl
+opencv-python-headless
+torch
+torchvision
+segmentation-models-pytorch
+albumentations
+matplotlib
+pyyaml
+tqdm
+pytest
