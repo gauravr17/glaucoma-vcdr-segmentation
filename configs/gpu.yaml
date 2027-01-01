@@ -1,0 +1,33 @@
+paths:
+  raw: data/raw
+  processed: data/processed
+  models: models
+  reports: reports
+
+seed: 42
+
+split:
+  test_frac: 0.15
+  val_frac: 0.15
+
+localizer:
+  img_size: 320
+  encoder: resnet18
+  epochs: 40
+  batch_size: 16
+  lr: 0.0005
+
+crop:
+  pad: 0.6
+  size: 512
+
+seg:
+  encoder: resnet34
+  epochs: 80
+  batch_size: 8
+  lr: 0.0003
+  patience: 15
+  num_workers: 2
+
+screen:
+  reference_threshold: 0.65

@@ -1,0 +1,33 @@
+paths:
+  raw: data/raw
+  processed: data/processed
+  models: models
+  reports: reports
+
+seed: 42
+
+split:
+  test_frac: 0.15
+  val_frac: 0.15
+
+localizer:            # coarse disc-only U-Net on downscaled full images
+  img_size: 256
+  encoder: resnet18
+  epochs: 25
+  batch_size: 8
+  lr: 0.0005
+
+crop:
+  pad: 0.6            # square crop = disc extent * (1 + pad)
+  size: 384           # crop resolution fed to the disc/cup U-Net (512 on GPU)
+
+seg:
+  encoder: resnet34
+  epochs: 40
+  batch_size: 6
+  lr: 0.0003
+  patience: 10
+  num_workers: 0
+
+screen:
+  reference_threshold: 0.65
